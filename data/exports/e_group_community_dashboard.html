@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>E組 T12 社區獨居與偽獨居關懷儀表板</title>
+  <style>
+    body { font-family: "Microsoft JhengHei", sans-serif; padding: 24px; background: #f8fafc; }
+    h1, h2 { color: #1f4e78; }
+    table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 18px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; font-size: 14px; }
+    th { background: #1f4e78; color: #fff; }
+    .note { background: #fff7ed; border-left: 4px solid #ea580c; padding: 10px 12px; margin-bottom: 14px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>Capstone E組：T12 社區獨居與偽獨居活動感測及訪視系統</h1>
+  <div class="note">隱私與知情同意：全程採用非影像 LD2420 毫米波雷達／門磁感測，不設鏡頭與錄音；訪視草稿須由社工確認。</div>
+  <h2>1. 非影像感測無活動警示清單</h2>
+  <table>
+    <thead><tr><th>個案代號</th><th>感測設備</th><th>無活動時間</th><th>警示等級</th><th>建議處置</th></tr></thead>
+    <tbody><tr>
+      <td><strong>Case_C01</strong> (日間偽獨居)</td>
+      <td>LD2420 (home01)</td>
+      <td>4.5 小時</td>
+      <td style="color:#b91c1c;font-weight:600;">高（須立即電話關懷）</td>
+      <td>請關懷志工優先致電 Case_C01 確認安全；若連續 2 通未接，立即啟動到宅訪視或聯繫緊急聯絡人。</td>
+    </tr><tr>
+      <td><strong>Case_C05</strong> (列冊獨居)</td>
+      <td>LD2420 (home02)</td>
+      <td>2 小時</td>
+      <td style="color:#b91c1c;font-weight:600;">中（持續觀察）</td>
+      <td>請關懷志工優先致電 Case_C05 確認安全；若連續 2 通未接，立即啟動到宅訪視或聯繫緊急聯絡人。</td>
+    </tr></tbody>
+  </table>
+  <h2>2. 志工訪視標準化紀錄與轉介風險標示</h2>
+  <div style="border:1px solid #cbd5e1;border-radius:8px;padding:12px;margin-bottom:10px;background:#fff;">
+        <div><strong>Case_C01</strong>（日間偽獨居）｜2026-12-09｜<span style="color:#b91c1c;font-weight:600;">⚠ 標示需社工評估轉介</span></div>
+        <pre style="white-space:pre-wrap;font-family:inherit;background:#f8fafc;padding:8px;border-radius:6px;">【訪視日期】2026-12-09
+【個案代號與居住型態】Case_C01（日間偽獨居）
+【訪視摘要（AI 整理志工簡記）】下午到宅關懷時發現長輩白天腳無力差點跌倒，午餐也沒吃多少，表示自己在家很孤單。
+【風險與轉介標示】跌倒風險（建議評估輔具或居家環境安全）；營養/水分攝取不足風險（建議社工追蹤）；心理支持與孤立風險（建議增加電話問安頻率）</pre>
+      </div><div style="border:1px solid #cbd5e1;border-radius:8px;padding:12px;margin-bottom:10px;background:#fff;">
+        <div><strong>Case_C05</strong>（列冊獨居）｜2026-12-09｜<span style="color:#166534;font-weight:600;">常規關懷</span></div>
+        <pre style="white-space:pre-wrap;font-family:inherit;background:#f8fafc;padding:8px;border-radius:6px;">【訪視日期】2026-12-09
+【個案代號與居住型態】Case_C05（列冊獨居）
+【訪視摘要（AI 整理志工簡記）】長輩精神不錯，門磁與活動正常，已提醒按時喝水。
+【風險與轉介標示】目前無明顯異常轉介需求，維持常規關懷。</pre>
+      </div>
+</body>
+</html>

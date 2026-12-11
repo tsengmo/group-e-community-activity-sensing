@@ -1,0 +1,9 @@
+{
+  "name": "ltc-group-e-community-t12",
+  "version": "1.0.0",
+  "description": "Capstone E組：T12 社區獨居與偽獨居非影像活動感測（LD2420雷達韌體＋志工訪視AI紀錄系統）",
+  "type": "module",
+  "scripts": {
+    "demo": "node scripts/runDemo.js"
+  }
+}

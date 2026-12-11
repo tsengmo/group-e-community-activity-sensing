@@ -1,0 +1,48 @@
+{
+  "alarms": [
+    {
+      "deviceId": "home01",
+      "caseId": "Case_C01",
+      "livingType": "日間偽獨居",
+      "sensorType": "LD2420",
+      "idleHours": 4.5,
+      "alertLevel": "高（須立即電話關懷）",
+      "suggestedAction": "請關懷志工優先致電 Case_C01 確認安全；若連續 2 通未接，立即啟動到宅訪視或聯繫緊急聯絡人。"
+    },
+    {
+      "deviceId": "home02",
+      "caseId": "Case_C05",
+      "livingType": "列冊獨居",
+      "sensorType": "LD2420",
+      "idleHours": 2,
+      "alertLevel": "中（持續觀察）",
+      "suggestedAction": "請關懷志工優先致電 Case_C05 確認安全；若連續 2 通未接，立即啟動到宅訪視或聯繫緊急聯絡人。"
+    }
+  ],
+  "visits": [
+    {
+      "caseId": "Case_C01",
+      "livingType": "日間偽獨居",
+      "visitDate": "2026-12-09",
+      "reviewStatus": "DRAFT（待據點社工確認）",
+      "standardizedReport": "【訪視日期】2026-12-09\n【個案代號與居住型態】Case_C01（日間偽獨居）\n【訪視摘要（AI 整理志工簡記）】下午到宅關懷時發現長輩白天腳無力差點跌倒，午餐也沒吃多少，表示自己在家很孤單。\n【風險與轉介標示】跌倒風險（建議評估輔具或居家環境安全）；營養/水分攝取不足風險（建議社工追蹤）；心理支持與孤立風險（建議增加電話問安頻率）",
+      "needsReferral": true,
+      "riskFlags": [
+        "跌倒風險（建議評估輔具或居家環境安全）",
+        "營養/水分攝取不足風險（建議社工追蹤）",
+        "心理支持與孤立風險（建議增加電話問安頻率）"
+      ],
+      "disclaimer": "本訪視紀錄為 AI 草擬稿，須由社區據點社工確認；高風險轉介評估仍屬社工專業判斷。"
+    },
+    {
+      "caseId": "Case_C05",
+      "livingType": "列冊獨居",
+      "visitDate": "2026-12-09",
+      "reviewStatus": "DRAFT（待據點社工確認）",
+      "standardizedReport": "【訪視日期】2026-12-09\n【個案代號與居住型態】Case_C05（列冊獨居）\n【訪視摘要（AI 整理志工簡記）】長輩精神不錯，門磁與活動正常，已提醒按時喝水。\n【風險與轉介標示】目前無明顯異常轉介需求，維持常規關懷。",
+      "needsReferral": false,
+      "riskFlags": [],
+      "disclaimer": "本訪視紀錄為 AI 草擬稿，須由社區據點社工確認；高風險轉介評估仍屬社工專業判斷。"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>E組 T12 社區獨居與偽獨居關懷儀表板（PIR 版）</title>
+<style>
+body { font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; padding: 24px; background: #f8fafc; color: #1e293b; max-width: 1024px; margin: 0 auto;}
+h1, h2 { color: #1f4e78;}
+table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 18px;}
+th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; font-size: 14px;}
+th { background: #1f4e78; color: #fff;}
+.note { background: #fff7ed; border-left: 4px solid #ea580c; padding: 10px 12px; margin-bottom: 14px; font-size: 13px;}
+.info { background: #eff6ff; border-left: 4px solid #2563eb; padding: 10px 12px; margin-bottom: 14px; font-size: 13px;}
+.card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #fff;}
+.card pre { white-space: pre-wrap; font-family: inherit; background: #f8fafc; padding: 8px; border-radius: 6px;}
+form { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; margin-bottom: 18px;}
+form label { display: block; font-size: 13px; font-weight: 600; margin: 8px 0 4px;}
+form input, form select, form textarea { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; font-family: inherit;}
+form textarea { min-height: 72px;}
+button { margin-top: 12px; padding: 9px 18px; background: #1f4e78; color: #fff; border: none; border-radius: 6px; font-size: 14px; cursor: pointer;}
+button:hover { background: #163a5c;}
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px;}
+@media (max-width: 640px) {.row { grid-template-columns: 1fr;}}
+.high { color: #b91c1c; font-weight: 600;}
+.mid { color: #b45309; font-weight: 600;}
+.ok { color: #166534; font-weight: 600;}
+footer { font-size: 12px; color: #64748b; margin-top: 24px;}
+</style>
+</head>
+<body>
+<h1>Capstone E組：T12 社區獨居與偽獨居活動感測及訪視系統</h1>
+<div class="info">✅ 本頁為 PIR 版網頁儀表板：感測器已由 LD2420 毫米波雷達改為 HC-SR501 PIR（韌體見 <code>firmware/T12_PIR.ino</code>）。下方第 1、2 節為 2026-12-09 匯出紀錄（當時仍為雷達版示範資料，原樣保留）；第 3、4 節可即時試算新的警示與訪視紀錄，新資料預設感測器為 HC-SR501。</div>
+<div class="note">隱私與知情同意：全程採用非影像 HC-SR501 PIR／門磁感測，不設鏡頭與錄音；訪視草稿須由社工確認。訪視紀錄為 AI 草擬稿，須由社區據點社工確認；高風險轉介評估仍屬社工專業判斷。</div>
+
+<h2>1. 非影像感測無活動警示清單（2026-12-09 匯出紀錄）</h2>
+<table>
+<thead><tr><th>個案代號</th><th>感測設備</th><th>無活動時間</th><th>警示等級</th><th>建議處置</th></tr></thead>
+<tbody id="alarmRows"></tbody>
+</table>
+
+<h2>2. 志工訪視標準化紀錄與轉介風險標示（2026-12-09 匯出紀錄）</h2>
+<div id="visitCards"></div>
+
+<h2>3. 模擬感測警示（即時試算）</h2>
+<form id="alarmForm">
+<div class="row">
+<div><label>設備代號（deviceId）</label><input id="f-deviceId" value="home01" required /></div>
+<div><label>個案代號（caseId）</label><input id="f-caseId" value="Case_C01" required /></div>
+<div><label>居住型態</label><select id="f-livingType"><option>列冊獨居</option><option selected>日間偽獨居</option></select></div>
+<div><label>無活動時間（小時）</label><input id="f-idleHours" type="number" min="0" step="0.1" value="4.5" required /></div>
+<div><label>感測器類型</label><select id="f-sensorType"><option selected>HC-SR501</option><option>LD2420</option></select></div>
+</div>
+<button type="submit">加入警示清單</button>
+</form>
+
+<h2>4. 新增志工訪視紀錄（AI 草擬，即時試算）</h2>
+<form id="visitForm">
+<div class="row">
+<div><label>個案代號（caseId）</label><input id="v-caseId" value="Case_C01" required /></div>
+<div><label>居住型態</label><select id="v-livingType"><option>列冊獨居</option><option selected>日間偽獨居</option></select></div>
+<div><label>訪視日期</label><input id="v-visitDate" type="date" value="2026-12-09" required /></div>
+</div>
+<label>志工簡記（語音轉文字或手寫摘要）</label>
+<textarea id="v-note" required>下午到宅關懷時發現長輩白天腳無力差點跌倒，午餐也沒吃多少，表示自己在家很孤單。</textarea>
+<button type="submit">產生訪視草稿</button>
+</form>
+<div id="newVisit"></div>
+
+<footer>資料來源：<code>data/exports/2026-12-09_E組T12感測與訪視報告.json</code>（已內嵌於本頁，可離線開啟）。韌體（ESP32）無法在瀏覽器中執行，請用 Arduino IDE 燒錄 <code>firmware/T12_PIR.ino</code>。Node 版示範請執行 <code>node scripts/runDemo.js</code>。</footer>
+
+<script>
+"use strict";
+// 資料來源：data/exports/2026-12-09_E組T12感測與訪視報告.json（內嵌為 JS 物件，瀏覽器版不再讀檔）
+const REPORT_DATA = {
+"alarms": [
+{
+"deviceId": "home01",
+"caseId": "Case_C01",
+"livingType": "日間偽獨居",
+"sensorType": "LD2420",
+"idleHours": 4.5,
+"alertLevel": "高（須立即電話關懷）",
+"suggestedAction": "請關懷志工優先致電 Case_C01 確認安全；若連續 2 通未接，立即啟動到宅訪視或聯繫緊急聯絡人。"
+},
+{
+"deviceId": "home02",
+"caseId": "Case_C05",
+"livingType": "列冊獨居",
+"sensorType": "LD2420",
+"idleHours": 2,
+"alertLevel": "中（持續觀察）",
+"suggestedAction": "請關懷志工優先致電 Case_C05 確認安全；若連續 2 通未接，立即啟動到宅訪視或聯繫緊急聯絡人。"
+}
+],
+"visits": [
+{
+"caseId": "Case_C01",
+"livingType": "日間偽獨居",
+"visitDate": "2026-12-09",
+"reviewStatus": "DRAFT（待據點社工確認）",
+"standardizedReport": "2026-12-09\nCase_C01（日間偽獨居）\n下午到宅關懷時發現長輩白天腳無力差點跌倒，午餐也沒吃多少，表示自己在家很孤單。\n跌倒風險（建議評估輔具或居家環境安全）；營養/水分攝取不足風險（建議社工追蹤）；心理支持與孤立風險（建議增加電話問安頻率）",
+"needsReferral": true,
+"riskFlags": [
+"跌倒風險（建議評估輔具或居家環境安全）",
+"營養/水分攝取不足風險（建議社工追蹤）",
+"心理支持與孤立風險（建議增加電話問安頻率）"
+],
+"disclaimer": "本訪視紀錄為 AI 草擬稿，須由社區據點社工確認；高風險轉介評估仍屬社工專業判斷。"
+},
+{
+"caseId": "Case_C05",
+"livingType": "列冊獨居",
+"visitDate": "2026-12-09",
+"reviewStatus": "DRAFT（待據點社工確認）",
+"standardizedReport": "2026-12-09\nCase_C05（列冊獨居）\n長輩精神不錯，門磁與活動正常，已提醒按時喝水。\n目前無明顯異常轉介需求，維持常規關懷。",
+"needsReferral": false,
+"riskFlags": [],
+"disclaimer": "本訪視紀錄為 AI 草擬稿，須由社區據點社工確認；高風險轉介評估仍屬社工專業判斷。"
+}
+]
+};
+
+// ---- 以下邏輯移植自 src/t12CommunityMonitor.js（瀏覽器版：無 Node 專用 API）----
+const T12_DISCLAIMER = "本訪視紀錄為 AI 草擬稿，須由社區據點社工確認；高風險轉介評估仍屬社工專業判斷。";
+
+function handleSensorAlarm({ deviceId, caseId, livingType, idleHours, sensorType = "HC-SR501"}) {
+return {
+deviceId,
+caseId,
+livingType,
+sensorType,
+idleHours,
+alertLevel: idleHours >= 4? "高（須立即電話關懷）": "中（持續觀察）",
+suggestedAction: `請關懷志工優先致電 ${caseId} 確認安全；若連續 2 通未接，立即啟動到宅訪視或聯繫緊急聯絡人。`
+};
+}
+
+function draftVolunteerVisitReport({ caseId, livingType, volunteerNote, visitDate}) {
+const text = String(volunteerNote).trim();
+const riskFlags = [];
+if (/(跌倒|頭暈|腳無力|差點跌)/.test(text)) riskFlags.push("跌倒風險（建議評估輔具或居家環境安全）");
+if (/(沒吃|食慾差|瘦了|沒喝水)/.test(text)) riskFlags.push("營養/水分攝取不足風險（建議社工追蹤）");
+if (/(孤單|情緒低|想念|哭|不太說話)/.test(text)) riskFlags.push("心理支持與孤立風險（建議增加電話問安頻率）");
+if (/(血壓高|發燒|不舒服)/.test(text)) riskFlags.push("生理數值異常（建議提醒就醫或複測，系統不做醫療診斷）");
+return {
+caseId,
+livingType,
+visitDate,
+reviewStatus: "DRAFT（待據點社工確認）",
+standardizedReport: [
+`${visitDate}`,
+`${caseId}（${livingType}）`,
+`${text}`,
+`${riskFlags.length > 0? riskFlags.join("；"): "目前無明顯異常轉介需求，維持常規關懷。"}`
+].join("\n"),
+needsReferral: riskFlags.length > 0,
+riskFlags,
+disclaimer: T12_DISCLAIMER
+};
+}
+
+// ---- 渲染（瀏覽器版以 DOM 操作取代 Node 版 buildEGroupHtml 的字串拼接）----
+function escapeHtml(s) {
+return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+const alarms = REPORT_DATA.alarms.slice();
+const visits = REPORT_DATA.visits.slice();
+
+function renderAlarms() {
+document.getElementById("alarmRows").innerHTML = alarms.map((a) => `<tr>
+<td><strong>${escapeHtml(a.caseId)}</strong> (${escapeHtml(a.livingType)})</td>
+<td>${escapeHtml(a.sensorType)} (${escapeHtml(a.deviceId)})</td>
+<td>${escapeHtml(a.idleHours)} 小時</td>
+<td class="${String(a.alertLevel).startsWith("高")? "high": "mid"}">${escapeHtml(a.alertLevel)}</td>
+<td>${escapeHtml(a.suggestedAction)}</td>
+</tr>`).join("");
+}
+
+function visitCardHtml(v) {
+return `<div class="card">
+<div><strong>${escapeHtml(v.caseId)}</strong>（${escapeHtml(v.livingType)}）｜${escapeHtml(v.visitDate)}｜<span class="${v.needsReferral? "high": "ok"}">${v.needsReferral? "⚠ 標示需社工評估轉介": "常規關懷"}</span></div>
+<pre>${escapeHtml(v.standardizedReport)}</pre>
+</div>`;
+}
+
+function renderVisits() {
+document.getElementById("visitCards").innerHTML = visits.map(visitCardHtml).join("");
+}
+
+renderAlarms();
+renderVisits();
+
+document.getElementById("alarmForm").addEventListener("submit", (e) => {
+e.preventDefault();
+const a = handleSensorAlarm({
+deviceId: document.getElementById("f-deviceId").value.trim(),
+caseId: document.getElementById("f-caseId").value.trim(),
+livingType: document.getElementById("f-livingType").value,
+idleHours: parseFloat(document.getElementById("f-idleHours").value),
+sensorType: document.getElementById("f-sensorType").value
+});
+alarms.push(a);
+renderAlarms();
+});
+
+document.getElementById("visitForm").addEventListener("submit", (e) => {
+e.preventDefault();
+const v = draftVolunteerVisitReport({
+caseId: document.getElementById("v-caseId").value.trim(),
+livingType: document.getElementById("v-livingType").value,
+visitDate: document.getElementById("v-visitDate").value,
+volunteerNote: document.getElementById("v-note").value
+});
+visits.push(v);
+renderVisits();
+document.getElementById("newVisit").innerHTML = `<div class="info">✅ 已產生訪視草稿（${escapeHtml(v.reviewStatus)}，${v.needsReferral? "有轉介風險標示": "無轉介風險標示"}）。${escapeHtml(v.disclaimer)}</div>` + visitCardHtml(v);
+});
+</script>
+</body>
+</html>
