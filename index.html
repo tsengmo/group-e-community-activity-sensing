@@ -27,8 +27,59 @@ button:hover { background: #163a5c;}
 .ok { color: #166534; font-weight: 600;}
 footer { font-size: 12px; color: #64748b; margin-top: 24px;}
 </style>
+
+<style id="app-design-system">
+/* ---- 115 智慧雨林 · 共用設計系統（僅外觀覆寫，不動原有功能/CSS/JS） ---- */
+:root{--accent:#C2410C;--accent-dark:#7C2D12;--accent-soft:#FFEDD5;
+--radius:14px;--shadow:0 2px 10px rgba(15,23,42,.07)}
+*{box-sizing:border-box}
+body{margin:0!important;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif!important;background:#f2f4f7!important;color:#1f2937;line-height:1.65;display:block!important;padding:0!important}
+.app-header{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;padding:18px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 12px rgba(15,23,42,.18)}
+.app-icon{width:54px;height:54px;flex:none;border-radius:15px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+.app-icon svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.app-titles{min-width:0}
+.app-name{font-size:20px;font-weight:700;line-height:1.35}
+.app-sub{font-size:13px;opacity:.92;margin-top:2px}
+.app-badge{margin-left:auto;flex:none;font-size:12px;font-weight:600;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.app-main{max-width:960px;margin:0 auto;padding:22px 16px 48px}
+.app-main .card,.app-main .panel{width:auto;max-width:100%;background:#fff;border:1px solid #e5e7eb;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:0 0 16px}
+.app-main h1{font-size:22px;line-height:1.4;margin:4px 0 12px;color:#111827}
+.app-main h2{font-size:18px;line-height:1.4;margin:20px 0 10px;padding-left:10px;border-left:4px solid var(--accent);color:#111827}
+.app-main h2:first-child{margin-top:0}
+.app-main h3{font-size:16px;margin:16px 0 8px;color:#111827}
+.app-main p{margin:0 0 12px}
+.app-main button,.app-main input[type=button],.app-main input[type=submit]{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 1px 4px rgba(15,23,42,.18);transition:background .15s,transform .1s}
+.app-main button:hover,.app-main input[type=button]:hover,.app-main input[type=submit]:hover{background:var(--accent-dark)}
+.app-main button:active{transform:scale(.98)}
+.app-main input[type=text],.app-main input[type=number],.app-main input[type=date],.app-main input[type=time],.app-main input[type=file],.app-main select,.app-main textarea{font:inherit;font-size:15px;color:#1f2937;background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:9px 12px;max-width:100%}
+.app-main textarea,.app-main select{width:100%}
+.app-main input:focus,.app-main select:focus,.app-main textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.app-main label{font-weight:600;font-size:14px;color:#374151}
+.app-main table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.app-main th{background:var(--accent-soft);color:#111827;text-align:left;padding:8px 10px;border-bottom:2px solid var(--accent)}
+.app-main td{padding:8px 10px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+.app-main pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px;overflow:auto;font-size:13px;line-height:1.55}
+.app-main code{background:#f1f5f9;border-radius:6px;padding:1px 6px;font-size:.9em}
+.app-main pre code{background:none;padding:0}
+.app-main .note,.app-main .warn,.app-main .disclaimer,.app-main .notice,.app-main .info{border-left:4px solid var(--accent);border-radius:10px}
+.app-main img,.app-main canvas{max-width:100%;height:auto}
+.app-main .container{max-width:100%}
+@media (max-width:640px){
+.app-header{padding:14px 14px;gap:10px}
+.app-icon{width:44px;height:44px;border-radius:12px}
+.app-icon svg{width:28px;height:28px}
+.app-name{font-size:17px}
+.app-sub{font-size:12px}
+.app-badge{display:none}
+.app-main{padding:16px 12px 40px}
+.app-main .card,.app-main .panel{padding:16px}
+.app-main button{width:100%;margin-bottom:8px}
+}
+</style>
 </head>
 <body>
+<header class="app-header"><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 24L24 9l18 15"/><path d="M11 21v15h26V21"/><path d="M24 31c-2.6-1.8-5-3.6-5-6.2A2.9 2.9 0 0 1 24 22a2.9 2.9 0 0 1 5 2.8c0 2.6-2.4 4.4-5 6.2z"/></svg></div><div class="app-titles"><div class="app-name">E組 T12 社區獨居與偽獨居關懷儀表板（PIR 版）</div><div class="app-sub">115 智慧雨林人才培育計畫 · E組</div></div><span class="app-badge">瀏覽器版 · 離線可用</span></header>
+<main class="app-main">
 <h1>Capstone E組：T12 社區獨居與偽獨居活動感測及訪視系統</h1>
 <div class="info">✅ 本頁為 PIR 版網頁儀表板：感測器已由 LD2420 毫米波雷達改為 HC-SR501 PIR（韌體見 <code>firmware/T12_PIR.ino</code>）。下方第 1、2 節為 2026-12-09 匯出紀錄（當時仍為雷達版示範資料，原樣保留）；第 3、4 節可即時試算新的警示與訪視紀錄，新資料預設感測器為 HC-SR501。</div>
 <div class="note">隱私與知情同意：全程採用非影像 HC-SR501 PIR／門磁感測，不設鏡頭與錄音；訪視草稿須由社工確認。訪視紀錄為 AI 草擬稿，須由社區據點社工確認；高風險轉介評估仍屬社工專業判斷。</div>
@@ -69,6 +120,7 @@ footer { font-size: 12px; color: #64748b; margin-top: 24px;}
 
 <footer>資料來源：<code>data/exports/2026-12-09_E組T12感測與訪視報告.json</code>（已內嵌於本頁，可離線開啟）。韌體（ESP32）無法在瀏覽器中執行，請用 Arduino IDE 燒錄 <code>firmware/T12_PIR.ino</code>。Node 版示範請執行 <code>node scripts/runDemo.js</code>。</footer>
 
+</main>
 <script>
 "use strict";
 // 資料來源：data/exports/2026-12-09_E組T12感測與訪視報告.json（內嵌為 JS 物件，瀏覽器版不再讀檔）
