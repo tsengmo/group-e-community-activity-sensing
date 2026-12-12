@@ -76,45 +76,62 @@ body{margin:0!important;font-family:"Noto Sans TC","PingFang TC","Microsoft Jhen
 .app-main button{width:100%;margin-bottom:8px}
 }
 </style>
+<style id="inner-icons">
+/* ---- 儀表板內部圖示（inline SVG，離線可用，僅外觀） ---- */
+.ii{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:9px;background:var(--accent-soft,#eef2ff);color:var(--accent,#334155);margin-right:9px;vertical-align:-9px}
+.ii svg{width:19px;height:19px;display:block}
+.app-main h1 .ii,.app-main h2 .ii{width:34px;height:34px;border-radius:10px;vertical-align:-10px}
+.app-main h1 .ii svg,.app-main h2 .ii svg{width:21px;height:21px}
+.app-main h3 .ii{width:28px;height:28px;vertical-align:-8px}
+.app-main button .ii{width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.2);color:#fff;margin-right:7px;vertical-align:-7px}
+.app-main button .ii svg{width:16px;height:16px}
+.app-main label .ii{width:24px;height:24px;border-radius:7px;margin-right:6px;vertical-align:-7px}
+.app-main label .ii svg{width:15px;height:15px}
+.app-main .stat .ii,.app-main .count .ii{width:32px;height:32px;margin:0 0 6px}
+.app-main .info .ii,.app-main .note .ii{width:26px;height:26px;vertical-align:-8px}
+.app-main .info>div{margin:2px 0}
+.app-main .sub .ii{width:26px;height:26px}
+@media (max-width:640px){.ii{width:27px;height:27px}.app-main h1 .ii,.app-main h2 .ii{width:30px;height:30px}}
+</style>
 </head>
 <body>
 <header class="app-header"><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 24L24 9l18 15"/><path d="M11 21v15h26V21"/><path d="M24 31c-2.6-1.8-5-3.6-5-6.2A2.9 2.9 0 0 1 24 22a2.9 2.9 0 0 1 5 2.8c0 2.6-2.4 4.4-5 6.2z"/></svg></div><div class="app-titles"><div class="app-name">E組 T12 社區獨居與偽獨居關懷儀表板（PIR 版）</div><div class="app-sub">115 智慧雨林人才培育計畫 · E組</div></div><span class="app-badge">瀏覽器版 · 離線可用</span></header>
 <main class="app-main">
-<h1>Capstone E組：T12 社區獨居與偽獨居活動感測及訪視系統</h1>
+<h1><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="2"/><path d="M7.5 8.5a6.5 6.5 0 0 1 9 0M4.8 5.8a10.5 10.5 0 0 1 14.4 0M12 15v6M8 21h8"/></svg></span>Capstone E組：T12 社區獨居與偽獨居活動感測及訪視系統</h1>
 <div class="info">✅ 本頁為 PIR 版網頁儀表板：感測器已由 LD2420 毫米波雷達改為 HC-SR501 PIR（韌體見 <code>firmware/T12_PIR.ino</code>）。下方第 1、2 節為 2026-12-09 匯出紀錄（當時仍為雷達版示範資料，原樣保留）；第 3、4 節可即時試算新的警示與訪視紀錄，新資料預設感測器為 HC-SR501。</div>
 <div class="note">隱私與知情同意：全程採用非影像 HC-SR501 PIR／門磁感測，不設鏡頭與錄音；訪視草稿須由社工確認。訪視紀錄為 AI 草擬稿，須由社區據點社工確認；高風險轉介評估仍屬社工專業判斷。</div>
 
-<h2>1. 非影像感測無活動警示清單（2026-12-09 匯出紀錄）</h2>
+<h2><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span>1. 非影像感測無活動警示清單（2026-12-09 匯出紀錄）</h2>
 <table>
 <thead><tr><th>個案代號</th><th>感測設備</th><th>無活動時間</th><th>警示等級</th><th>建議處置</th></tr></thead>
 <tbody id="alarmRows"></tbody>
 </table>
 
-<h2>2. 志工訪視標準化紀錄與轉介風險標示（2026-12-09 匯出紀錄）</h2>
+<h2><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span>2. 志工訪視標準化紀錄與轉介風險標示（2026-12-09 匯出紀錄）</h2>
 <div id="visitCards"></div>
 
-<h2>3. 模擬感測警示（即時試算）</h2>
+<h2><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 10v5M12 18h.01"/></svg></span>3. 模擬感測警示（即時試算）</h2>
 <form id="alarmForm">
 <div class="row">
-<div><label>設備代號（deviceId）</label><input id="f-deviceId" value="home01" required /></div>
-<div><label>個案代號（caseId）</label><input id="f-caseId" value="Case_C01" required /></div>
-<div><label>居住型態</label><select id="f-livingType"><option>列冊獨居</option><option selected>日間偽獨居</option></select></div>
-<div><label>無活動時間（小時）</label><input id="f-idleHours" type="number" min="0" step="0.1" value="4.5" required /></div>
-<div><label>感測器類型</label><select id="f-sensorType"><option selected>HC-SR501</option><option>LD2420</option></select></div>
+<div><label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-7 4 14L16 12h5"/></svg></span>設備代號（deviceId）</label><input id="f-deviceId" value="home01" required /></div>
+<div><label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>個案代號（caseId）</label><input id="f-caseId" value="Case_C01" required /></div>
+<div><label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>居住型態</label><select id="f-livingType"><option>列冊獨居</option><option selected>日間偽獨居</option></select></div>
+<div><label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>無活動時間（小時）</label><input id="f-idleHours" type="number" min="0" step="0.1" value="4.5" required /></div>
+<div><label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="2"/><path d="M7.5 8.5a6.5 6.5 0 0 1 9 0M4.8 5.8a10.5 10.5 0 0 1 14.4 0M12 15v6M8 21h8"/></svg></span>感測器類型</label><select id="f-sensorType"><option selected>HC-SR501</option><option>LD2420</option></select></div>
 </div>
-<button type="submit">加入警示清單</button>
+<button type="submit"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>加入警示清單</button>
 </form>
 
-<h2>4. 新增志工訪視紀錄（AI 草擬，即時試算）</h2>
+<h2><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>4. 新增志工訪視紀錄（AI 草擬，即時試算）</h2>
 <form id="visitForm">
 <div class="row">
-<div><label>個案代號（caseId）</label><input id="v-caseId" value="Case_C01" required /></div>
-<div><label>居住型態</label><select id="v-livingType"><option>列冊獨居</option><option selected>日間偽獨居</option></select></div>
-<div><label>訪視日期</label><input id="v-visitDate" type="date" value="2026-12-09" required /></div>
+<div><label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>個案代號（caseId）</label><input id="v-caseId" value="Case_C01" required /></div>
+<div><label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>居住型態</label><select id="v-livingType"><option>列冊獨居</option><option selected>日間偽獨居</option></select></div>
+<div><label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>訪視日期</label><input id="v-visitDate" type="date" value="2026-12-09" required /></div>
 </div>
-<label>志工簡記（語音轉文字或手寫摘要）</label>
+<label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>志工簡記（語音轉文字或手寫摘要）</label>
 <textarea id="v-note" required>下午到宅關懷時發現長輩白天腳無力差點跌倒，午餐也沒吃多少，表示自己在家很孤單。</textarea>
-<button type="submit">產生訪視草稿</button>
+<button type="submit"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>產生訪視草稿</button>
 </form>
 <div id="newVisit"></div>
 
