@@ -120,6 +120,14 @@ body{margin:0!important;font-family:"Noto Sans TC","PingFang TC","Microsoft Jhen
   .app-main .badge{font-size:22px}
 }
 </style>
+<style>/* desktop-v2: table/section cards span full width */
+@media (min-width:1024px){
+  .app-main>.card:has(table),.app-main>.panel:has(table),
+  .app-main>h2+.card,.app-main>h2+.panel{grid-column:1/-1}
+  .app-main:has(>.card table)>.card,.app-main:has(>.panel table)>.panel{grid-column:1/-1}
+}
+.app-main .card:has(table),.app-main .panel:has(table){overflow-x:auto}
+</style>
 </head>
 <body>
 <header class="app-header"><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 24L24 9l18 15"/><path d="M11 21v15h26V21"/><path d="M24 31c-2.6-1.8-5-3.6-5-6.2A2.9 2.9 0 0 1 24 22a2.9 2.9 0 0 1 5 2.8c0 2.6-2.4 4.4-5 6.2z"/></svg></div><div class="app-titles"><div class="app-name">E組 T12 社區獨居與偽獨居關懷儀表板（PIR 版）</div><div class="app-sub">115 智慧雨林人才培育計畫 · E組</div></div><span class="app-badge">瀏覽器版 · 離線可用</span></header>
