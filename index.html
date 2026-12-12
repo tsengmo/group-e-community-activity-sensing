@@ -129,51 +129,42 @@ body{margin:0!important;font-family:"Noto Sans TC","PingFang TC","Microsoft Jhen
 .app-main .card:has(table),.app-main .panel:has(table){overflow-x:auto}
 </style>
 <style id="mobile-v3">
-/* mobile-v3 2026-12-12: larger phone fonts, full-width header; desktop >=1024 unchanged */
-@media (max-width:820px),(pointer:coarse) and (max-width:1100px){
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-  body{max-width:none!important;width:100%;font-size:17px}
-  .app-header{width:100%;padding:16px;gap:12px}
-  .app-name{font-size:20px}
-  .app-sub{font-size:14px}
-  .app-badge{display:none}
-  .app-main{max-width:none;width:100%;padding:18px 14px 48px;font-size:17px;line-height:1.7}
-  .app-main h1{font-size:25px}
-  .app-main h2{font-size:21px}
-  .app-main h3{font-size:18.5px}
-  .app-main p,.app-main li,.app-main label,.app-main .info,.app-main .note,.app-main .meta,.app-main .sub,.app-main .output,.app-main .result,.app-main .disclaimer{font-size:16.5px!important}
-  .app-main input[type=text],.app-main input[type=number],.app-main input[type=date],.app-main input[type=time],.app-main input[type=file],.app-main input[type=search],.app-main select,.app-main textarea{font-size:16.5px;padding:12px}
-  .app-main button,.app-main input[type=button],.app-main input[type=submit]{font-size:16.5px;padding:13px 20px}
-  .app-main table{font-size:15.5px!important}
-  .app-main pre{font-size:14.5px}
-  .app-main .card,.app-main .panel{padding:18px}
-}
+/* fluid-v3 2026-12-12: one fluid layout; widths in %/min(), fonts via clamp(), media queries only for structure */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{max-width:none!important;width:100%;overflow-x:clip;font-size:clamp(16.5px,1.1vw + 12.5px,17.5px)}
+.app-header{width:100%;padding:clamp(14px,2.5vw,22px) clamp(14px,3vw,36px);gap:clamp(10px,1.5vw,14px)}
+.app-name{font-size:clamp(19px,1.6vw + 12px,22px)}
+.app-sub{font-size:clamp(13.5px,.7vw + 11px,14.5px)}
+.app-main{width:min(1360px,100%);max-width:1360px;margin:0 auto;padding:clamp(16px,3vw,32px) clamp(14px,3vw,32px) clamp(40px,5vw,56px);font-size:clamp(16.5px,1.1vw + 12.5px,17.5px);line-height:1.7}
+.app-main h1{font-size:clamp(23px,2vw + 14px,28px)}
+.app-main h2{font-size:clamp(20px,1.5vw + 13px,24px)}
+.app-main h3{font-size:clamp(18px,1.2vw + 12px,20px)}
+.app-main p,.app-main li,.app-main label,.app-main .info,.app-main .note,.app-main .meta,.app-main .sub,.app-main .output,.app-main .result,.app-main .disclaimer{font-size:clamp(16px,1vw + 12px,17.5px)!important}
+.app-main input:not([type=checkbox]):not([type=radio]),.app-main select,.app-main textarea{font-size:clamp(16px,1vw + 12px,17.5px)!important;padding:clamp(10px,1.5vw,13px)}
+.app-main button,.app-main input[type=button],.app-main input[type=submit]{font-size:clamp(16px,1vw + 12px,17.5px)!important;padding:clamp(11px,1.8vw,14px) clamp(16px,2.5vw,22px)}
+.app-main table{font-size:clamp(15px,.9vw + 11px,16.5px)!important}
+.app-main pre{font-size:clamp(14px,.8vw + 10.5px,15.5px)}
+.app-main .card,.app-main .panel{padding:clamp(16px,2.5vw,24px)}
+.app-main img,.app-main canvas,.app-main table,.app-main pre,.app-main input,.app-main select,.app-main textarea{max-width:100%}
+.app-main pre,.app-main code{white-space:pre-wrap;word-break:break-word}
+.app-main *{min-width:0}
+/* structural switches only */
+@media (max-width:820px){.app-main table{display:block;overflow-x:auto}.app-main label{max-width:100%}.app-main input[type=file]{width:100%}}
 @media (max-width:560px){
+  .app-badge{display:none}
   .app-main .row>div{flex:1 1 100%;min-width:0}
   .app-main button{width:100%;margin-bottom:8px}
 }
-/* phone browser in desktop-width viewport (~920-980px): scale up so text stays readable */
+/* phone browser rendering at desktop-width viewport: coarse pointer gets larger type */
 @media (pointer:coarse) and (min-width:641px) and (max-width:1100px){
-  body{font-size:20px}
+  body,.app-main{font-size:20px}
   .app-name{font-size:24px}
-  .app-sub{font-size:16.5px!important}
-  .app-main{font-size:20px;padding:22px 20px 56px}
   .app-main h1{font-size:30px}
   .app-main h2{font-size:25px}
-  .app-main h3{font-size:22px}
-  .app-main p,.app-main li,.app-main label,.app-main .info,.app-main .note,.app-main .meta,.app-main .sub,.app-main .output,.app-main .result,.app-main .disclaimer{font-size:19.5px!important}
-  .app-main input[type=text],.app-main input[type=number],.app-main input[type=date],.app-main input[type=time],.app-main input[type=file],.app-main input[type=search],.app-main select,.app-main textarea{font-size:19.5px;padding:14px}
-  .app-main button,.app-main input[type=button],.app-main input[type=submit]{font-size:19.5px;padding:15px 24px}
+  .app-main p,.app-main li,.app-main label,.app-main .info,.app-main .note,.app-main .meta,.app-main .sub,.app-main .output,.app-main .result,.app-main .disclaimer,
+  .app-main input:not([type=checkbox]):not([type=radio]),.app-main select,.app-main textarea,
+  .app-main button{font-size:19.5px!important}
   .app-main table{font-size:18px!important}
-  .app-main pre{font-size:16.5px!important}
-}
-/* mobile-v3-overflow */
-@media (max-width:820px),(pointer:coarse) and (max-width:1100px){
-  .app-main .grid>*{min-width:0}
-  .app-main img,.app-main canvas,.app-main table,.app-main pre,.app-main input,.app-main select,.app-main textarea{max-width:100%}
-  .app-main pre,.app-main code{white-space:pre-wrap;word-break:break-word}
-  .app-main *{min-width:0}
-  .app-main input:not([type=checkbox]):not([type=radio]){font-size:16.5px!important}
 }
 </style>
 </head>
