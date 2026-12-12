@@ -189,6 +189,37 @@ body{max-width:none!important;width:100%;overflow-x:clip;font-size:clamp(16.5px,
 .app-main td>input:not([type=checkbox]):not([type=radio]){width:100%;box-sizing:border-box}
 @media (max-width:640px){.app-main p>label{display:flex;width:100%;margin-right:0}}
 </style>
+<style id="form-v6">
+/* form-v6 2026-12-12: inline label+input rows stretch to fill the content column */
+.app-main p:has(>label>input:not([type=checkbox]):not([type=radio]):not([type=file])),
+.app-main p:has(>label>select),
+.app-main .panel>div:has(>label>input:not([type=checkbox]):not([type=radio])),
+.app-main .panel>div:has(>label>select),
+.app-main div[id$="Fields"]:has(>label>input){
+  display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;width:100%}
+.app-main p>label:has(>input:not([type=checkbox]):not([type=radio]):not([type=file])),
+.app-main p>label:has(>select),
+.app-main .panel>div>label:has(>input:not([type=checkbox]):not([type=radio])),
+.app-main .panel>div>label:has(>select),
+.app-main div[id$="Fields"]>label:has(>input){
+  display:flex;flex:1 1 340px;align-items:center;gap:8px;margin:0;min-width:min(340px,100%)}
+.app-main p>label:has(>input.wide){flex:2 1 420px}
+.app-main p>label>input:not([type=checkbox]):not([type=radio]):not([type=file]),
+.app-main p>label>select,
+.app-main .panel>div>label>input:not([type=checkbox]):not([type=radio]),
+.app-main .panel>div>label>select,
+.app-main div[id$="Fields"]>label>input{
+  flex:1 1 200px;width:auto!important;min-width:min(200px,100%);box-sizing:border-box}
+.app-main p>label:has(>input[type=checkbox]){flex:0 1 auto}
+.app-main p:has(>label>input)>button{flex:0 1 auto}
+@media (max-width:640px){
+  .app-main p>label:has(>input:not([type=checkbox]):not([type=radio]):not([type=file])),
+  .app-main p>label:has(>select),
+  .app-main .panel>div>label:has(>input:not([type=checkbox]):not([type=radio])),
+  .app-main .panel>div>label:has(>select),
+  .app-main div[id$="Fields"]>label:has(>input){flex:1 1 100%}
+}
+</style>
 </head>
 <body>
 <header class="app-header"><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 24L24 9l18 15"/><path d="M11 21v15h26V21"/><path d="M24 31c-2.6-1.8-5-3.6-5-6.2A2.9 2.9 0 0 1 24 22a2.9 2.9 0 0 1 5 2.8c0 2.6-2.4 4.4-5 6.2z"/></svg></div><div class="app-titles"><div class="app-name">E組 T12 社區獨居與偽獨居關懷儀表板（PIR 版）</div><div class="app-sub">115 智慧雨林人才培育計畫 · E組</div></div><span class="app-badge">瀏覽器版 · 離線可用</span></header>
