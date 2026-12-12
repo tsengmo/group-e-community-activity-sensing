@@ -93,6 +93,33 @@ body{margin:0!important;font-family:"Noto Sans TC","PingFang TC","Microsoft Jhen
 .app-main .sub .ii{width:26px;height:26px}
 @media (max-width:640px){.ii{width:27px;height:27px}.app-main h1 .ii,.app-main h2 .ii{width:30px;height:30px}}
 </style>
+
+<style id="desktop-layout-fix">
+/* Desktop layout fix 2026-12-12: widen + multi-column on >=1024px; mobile unchanged */
+@media (min-width:1024px){
+  body{max-width:none!important}
+  .app-header{padding:22px 36px}
+  .app-main{max-width:1360px;padding:28px 32px 56px}
+  .app-main .container{max-width:none}
+  /* modules with multiple top-level cards/panels: two-column grid */
+  .app-main:has(>.card~.card),.app-main:has(>.panel~.panel),.app-main:has(>.card~.panel),.app-main:has(>.panel~.card){
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+  .app-main:has(>.card~.card)>*,.app-main:has(>.panel~.panel)>*,.app-main:has(>.card~.panel)>*,.app-main:has(>.panel~.card)>*{min-width:0}
+  .app-main:has(>.card~.card)>h1,.app-main:has(>.card~.card)>h2,.app-main:has(>.card~.card)>p,
+  .app-main:has(>.panel~.panel)>h1,.app-main:has(>.panel~.panel)>h2,.app-main:has(>.panel~.panel)>p,
+  .app-main>h1,.app-main>table,.app-main>pre,.app-main>.container,.app-main>.disclaimer{grid-column:1/-1}
+  .app-main:has(>.card~.card)>.card,.app-main:has(>.panel~.panel)>.panel,
+  .app-main:has(>.card~.panel)>.card,.app-main:has(>.card~.panel)>.panel,
+  .app-main:has(>.panel~.card)>.card,.app-main:has(>.panel~.card)>.panel{margin:0}
+  /* sensor dashboards: single card fills width, info rows become multi-column */
+  .app-main>.card:only-child{padding:28px 34px}
+  .app-main .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:4px 32px}
+  .app-main .grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .app-main .row{gap:20px}
+  .app-main textarea{min-height:120px}
+  .app-main .badge{font-size:22px}
+}
+</style>
 </head>
 <body>
 <header class="app-header"><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 24L24 9l18 15"/><path d="M11 21v15h26V21"/><path d="M24 31c-2.6-1.8-5-3.6-5-6.2A2.9 2.9 0 0 1 24 22a2.9 2.9 0 0 1 5 2.8c0 2.6-2.4 4.4-5 6.2z"/></svg></div><div class="app-titles"><div class="app-name">E組 T12 社區獨居與偽獨居關懷儀表板（PIR 版）</div><div class="app-sub">115 智慧雨林人才培育計畫 · E組</div></div><span class="app-badge">瀏覽器版 · 離線可用</span></header>
