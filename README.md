@@ -46,7 +46,7 @@ PIR 版沿用已驗證可用的 PIR 參考韌體架構（HC-SR501 on GPIO 27、�
 | `package.json` | Node 專案設定（`"type": "module"`，`npm run demo`） |
 | `data/exports/2026-12-09_E組T12感測與訪視報告.json` | 2026-12-09 示範匯出的警示與訪視紀錄 JSON |
 | `data/exports/e_group_community_dashboard.html` | 2026-12-09 示範匯出的靜態儀表板（`index.html` 的改寫來源） |
-| `docs/程式及步驟.docx` | 原始程式及步驟說明文件 |
+| `docs/程式及步驟.md` | 原始程式及步驟說明文件 |
 
 ## 使用方式 / 安裝步驟
 
