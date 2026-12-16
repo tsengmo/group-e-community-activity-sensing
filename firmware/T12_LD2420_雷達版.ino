@@ -8,8 +8,8 @@
 #include <PubSubClient.h>
 
 // ===== 必改設定 =====
-const char* WIFI_SSID = "WiFi名稱";
-const char* WIFI_PASS = "***";
+const char* WIFI_SSID = "YOUR_WIFI_SSID";
+const char* WIFI_PASS = "YOUR_WIFI_PASSWORD";
 const char* MQTT_IP   = "192.168.0.100";
 const char* DEVICE_ID = "home01";                 // 去識別化住戶代號
 const unsigned long IDLE_MS = 4ULL * 3600 * 1000; // 4小時無活動/無人偵測警示

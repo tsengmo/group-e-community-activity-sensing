@@ -27,8 +27,8 @@
 #include <PubSubClient.h>
 
 // ===== 必改設定（皆為佔位符，上傳前請填入真實值；勿把真實密碼 commit）=====
-const char* WIFI_SSID = "你的WiFi名稱";   // 2.4 GHz Wi-Fi 專用，ESP32 不支援 5 GHz
-const char* WIFI_PASS = "你的WiFi密碼";
+const char* WIFI_SSID = "YOUR_WIFI_SSID";   // 2.4 GHz Wi-Fi 專用，ESP32 不支援 5 GHz
+const char* WIFI_PASS = "YOUR_WIFI_PASSWORD";
 const char* MQTT_SERVER = "broker.emqx.io"; // 公開測試 broker（已驗證可用）。
                                             // E 組原雷達版使用區網 broker 192.168.0.100，
                                             // 若改回區網部署，請改此欄並確保手機/電腦與 ESP32 在同一區網。

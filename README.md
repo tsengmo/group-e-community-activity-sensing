@@ -75,7 +75,7 @@ npm run demo
 
 1. 以 Arduino IDE 開啟 `firmware/T12_PIR.ino`。
 2. 安裝所需函式庫：`PubSubClient`（Arduino Library Manager 搜尋安裝）；`WiFi.h` 為 ESP32 核心內建，不需另裝。開發板請選 ESP32 Dev Module，並安裝 ESP32 board package。
-3. 修改檔案上方的「必改設定」：填入真實的 2.4 GHz Wi-Fi 名稱與密碼（**ESP32 僅支援 2.4 GHz，不支援 5 GHz**）、確認 `DEVICE_ID`（預設 `home01`）與 `MQTT_SERVER`（預設 `broker.emqx.io`；區網部署請改回 `192.168.0.100`）。檔案內的 Wi-Fi 帳密皆為佔位符（`你的WiFi名稱`／`你的WiFi密碼`），請勿把真實密碼 commit 進 repo。
+3. 修改檔案上方的「必改設定」：填入真實的 2.4 GHz Wi-Fi 名稱與密碼（**ESP32 僅支援 2.4 GHz，不支援 5 GHz**）、確認 `DEVICE_ID`（預設 `home01`）與 `MQTT_SERVER`（預設 `broker.emqx.io`；區網部署請改回 `192.168.0.100`）。檔案內的 Wi-Fi 帳密皆為佔位符（`YOUR_WIFI_SSID`／`YOUR_WIFI_PASSWORD`），請勿把真實密碼 commit 進 repo。
 4. 接線：HC-SR501 OUT → GPIO 27、VCC → 5V、GND → GND；有源蜂鳴器 + → GPIO 26、− → GND；電池檢測（選配）100k:100k 分壓 → GPIO 34。
 5. 燒錄後開啟序列監控（115200 baud）：暖機 30 秒後，每 2 秒會印出上傳的 payload；30 秒無移動會觸發蜂鳴器並發佈警示至 `t12/alarm/home01`。
 6. 正式部署前，把 `NO_MOTION_LIMIT` 改為 4 小時（見上方「PIR 轉換說明」）。
