@@ -105,3 +105,8 @@ npm run demo
 - 全程非影像、非錄音偵測，不設鏡頭；個案僅以去識別化代號記錄。
 - 部署前須取得長輩（或家屬）知情同意，並告知可隨時要求拆除。
 - AI 產生的訪視紀錄僅為草擬稿，須由社區據點社工確認；高風險轉介評估仍屬社工專業判斷，系統不做醫療診斷。
+
+## 展示與下載
+
+- 線上展示（GitHub Pages）：https://tsengmo.github.io/group-e-community-activity-sensing/
+- 下載最新版（APK／EXE）：https://github.com/tsengmo/group-e-community-activity-sensing/releases/latest
